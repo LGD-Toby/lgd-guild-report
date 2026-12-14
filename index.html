@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGD Guild Report — Top Heroes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b45309' stroke-width='2'%3E%3Cpath d='M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-subtle: #efeae0;
+      --border: #e2dacb;
+      --border-strong: #cfc3ae;
+      --ink: #1e1915;
+      --ink-secondary: #5c5147;
+      --ink-muted: #786b5e;
+      --accent: #b45309;
+      --accent-bright: #d97706;
+      --accent-bg: #fef3c7;
+      --accent-ink: #78350f;
+      --sage: #15803d;
+      --sage-bg: #dcfce7;
+      --slate: #334155;
+      --shadow-sm: 0 1px 2px rgba(30, 25, 21, 0.05);
+      --shadow-md: 0 6px 20px rgba(30, 25, 21, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --surface: #1d1a16;
+        --surface-subtle: #27221d;
+        --border: #332d26;
+        --border-strong: #473e34;
+        --ink: #f5f0e8;
+        --ink-secondary: #cbc0b2;
+        --ink-muted: #9e9183;
+        --accent: #f59e0b;
+        --accent-bright: #fbbf24;
+        --accent-bg: rgba(245, 158, 11, 0.16);
+        --accent-ink: #fde68a;
+        --sage: #4ade80;
+        --sage-bg: rgba(74, 222, 128, 0.14);
+        --slate: #cbd5e1;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 1rem;
+      min-height: 100dvh;
+      accent-color: var(--accent);
+    }
+    ::selection { background: var(--accent-bg); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    @media (min-width: 768px) {
+      .app-shell { padding: 28px 24px 64px; }
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .topbar {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    @media (min-width: 768px) {
+      h1 { font-size: 1.6rem; }
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+    .updated-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      align-self: flex-start;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Summary Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric.primary {
+      background: linear-gradient(160deg, var(--surface) 40%, var(--accent-bg) 160%);
+      border-color: var(--accent);
+    }
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .metric.primary .metric-head { color: var(--accent-ink); }
+    .metric-val {
+      margin-top: 6px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric.primary .metric-val { color: var(--accent); }
+    .metric-note {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Mobile-Friendly Navigation Tabs */
+    .nav-stick {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 8px 0 12px;
+      margin-bottom: 12px;
+    }
+    .tablist {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    @media (min-width: 640px) {
+      .tab-btn {
+        gap: 7px;
+        padding: 8px 14px;
+        font-size: 0.875rem;
+      }
+    }
+    .tab-btn:hover { background: var(--surface-subtle); color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-bg);
+      color: var(--accent-ink);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px 2px;
+      border-block-end: 2px solid var(--accent);
+    }
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--surface);
+      color: var(--accent-ink);
+    }
+
+    /* Panels & Surfaces */
+    .panel-stack {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 768px) {
+      .panel { padding: 20px; }
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-desc {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .controls-row {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    .search-field {
+      position: relative;
+      flex: 1;
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+    .search-field .input { padding-left: 38px; }
+    .select { width: auto; min-width: 170px; }
+
+    /* Responsive Accessible Tables */
+    .table-region {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      container-type: inline-size;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    caption.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    thead th:has(> button) { padding: 0; }
+    thead th button {
+      width: 100%;
+      min-height: 38px;
+      padding: 10px 12px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+    thead th button:hover { color: var(--ink); }
+    thead th[aria-sort] button { color: var(--accent); }
+    .sort-arrow { opacity: 0.35; transition: transform 150ms ease, opacity 150ms ease; }
+    th[aria-sort="ascending"] .sort-arrow { opacity: 1; transform: rotate(180deg); }
+    th[aria-sort="descending"] .sort-arrow { opacity: 1; transform: rotate(0deg); }
+
+    tbody th, tbody td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover th, tbody tr:hover td { background: var(--surface-subtle); }
+
+    .num { text-align: right; white-space: nowrap; }
+    thead th.num button { justify-content: flex-end; }
+    .col-rank { width: 52px; color: var(--ink-muted); font-weight: 600; text-align: left; }
+    .member-cell { font-weight: 600; }
+    .member-name { display: block; color: var(--ink); }
+    .role-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+    .muted-cell { color: var(--ink-secondary); font-size: 0.84rem; }
+    .empty-cell { text-align: center; color: var(--ink-muted); padding: 24px; }
+
+    .bar-col { width: 110px; }
+    .meter {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--sage);
+    }
+    .meter-fill.accent { background: var(--accent-bright); }
+
+    @container (width < 520px) {
+      .bar-col { display: none; }
+      .col-rank { width: 28px; font-size: 0.75rem; }
+      thead th, tbody th, tbody td { padding: 8px 5px; font-size: 0.78rem; }
+      thead th button { padding: 8px 5px; gap: 3px; }
+      .member-name { max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .muted-cell { font-size: 0.74rem; }
+    }
+
+    /* Timeline list for Carriage Invite events */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+    .timeline-item {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .tl-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tl-name { font-weight: 700; font-size: 0.9375rem; }
+    .tl-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+    .tl-meta {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-item { color: var(--ink-muted); font-style: italic; }
+
+    /* Message Type Breakdown Chips */
+    .type-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .type-label { color: var(--ink-secondary); }
+    .type-count { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Mobile-Friendly Chat Archive Feed */
+    .archive-list {
+      display: grid;
+      gap: 10px;
+    }
+    .msg-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .msg-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .msg-author { font-weight: 700; font-size: 0.92rem; }
+    .msg-role { font-weight: 500; font-size: 0.8rem; color: var(--ink-muted); margin-left: 4px; }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .msg-type-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .msg-type-pill.is-invite {
+      background: var(--accent-bg);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    .msg-body {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+    .btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .sr-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>LGD Guild Ledger</h1>
+          <p class="subtitle">Top Heroes &middot; Carriage Donations &amp; Guild Chat Activity</p>
+        </div>
+      </div>
+      <div class="updated-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Updated 2026-12-14 22:24</span>
+      </div>
+    </header>
+
+    <section aria-label="Summary metrics" class="metrics-grid">
+      <div class="metric primary">
+        <div class="metric-head">
+          <span>Carriage Invites</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M3 6h13l3 7v3H3z"/>
+          </svg>
+        </div>
+        <div class="metric-val">4</div>
+        <div class="metric-note">3 guild contributor(s)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head">
+          <span>Active Members</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="metric-val">45</div>
+        <div class="metric-note">Posted in guild chat</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head">
+          <span>Messages Logged</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="metric-val">204</div>
+        <div class="metric-note">Across 1 tracked day(s)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-head">
+          <span>Trade Shares</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </div>
+        <div class="metric-val">2</div>
+        <div class="metric-note">Coordinate shares (separate)</div>
+      </div>
+    </section>
+
+    <div class="nav-stick">
+      <div class="tablist" role="tablist" aria-label="Report sections">
+        <button type="button" role="tab" id="tab-carriages" aria-selected="true" class="tab-btn">
+          <span>Carriages</span>
+          <span class="tab-count">4</span>
+        </button>
+        <button type="button" role="tab" id="tab-members" aria-selected="false" class="tab-btn">
+          <span>Members</span>
+          <span class="tab-count">47</span>
+        </button>
+        <button type="button" role="tab" id="tab-archive" aria-selected="false" class="tab-btn">
+          <span>Chat Log</span>
+          <span class="tab-count">204</span>
+        </button>
+      </div>
+    </div>
+
+    <div role="status" class="sr-status" id="sort-status"></div>
+
+    <!-- TAB 1: CARRIAGE INVITES & DAILY OVERVIEW -->
+    <div role="tabpanel" id="panel-carriages" aria-labelledby="tab-carriages" class="panel-stack">
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Carriage Contributors</h2>
+              <p class="panel-desc">Guild members who shared a Carriage Invite (excludes guard invites &amp; trade coordinate shares).</p>
+            </div>
+          </div>
+          <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-invites">
+            <table id="invites-table">
+              <caption id="cap-invites" class="sr-only">Carriage invite contributors ranking</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-rank" data-type="number">
+                    <button type="button" class="sort-btn">Rank <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" class="sort-btn">Member <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                  </th>
+                  <th scope="col" class="num" data-type="number" aria-sort="descending">
+                    <button type="button" class="sort-btn">Invites <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                  </th>
+                  <th scope="col" class="bar-col">Share</th>
+                  <th scope="col">Dates</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num col-rank" data-value="1">#1</td><th scope="row" class="member-cell"><span class="member-name">Jorge</span><span class="role-tag">Butler (R4)</span></th><td class="num" data-value="2"><span class="count-pill">2</span></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill accent" style="width:100.0%"></div></div></td><td class="muted-cell">2026-12-14</td></tr><tr><td class="num col-rank" data-value="2">#2</td><th scope="row" class="member-cell"><span class="member-name">Flower</span><span class="role-tag">Member</span></th><td class="num" data-value="1"><span class="count-pill">1</span></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill accent" style="width:50.0%"></div></div></td><td class="muted-cell">2026-12-14</td></tr><tr><td class="num col-rank" data-value="3">#3</td><th scope="row" class="member-cell"><span class="member-name">Mason</span><span class="role-tag">Member</span></th><td class="num" data-value="1"><span class="count-pill">1</span></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill accent" style="width:50.0%"></div></div></td><td class="muted-cell">2026-12-14</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Invite Timeline</h2>
+              <p class="panel-desc">Verified chronological log of Carriage Invites.</p>
+            </div>
+          </div>
+          <ul class="timeline">
+            <li class="timeline-item"><div class="tl-main"><span class="tl-name">Jorge</span><span class="tl-badge">Carriage Invite</span></div><div class="tl-meta">2026-12-14 19:53:30 &middot; Msg #55</div></li><li class="timeline-item"><div class="tl-main"><span class="tl-name">Jorge</span><span class="tl-badge">Carriage Invite</span></div><div class="tl-meta">2026-12-14 19:53:30 &middot; Msg #57</div></li><li class="timeline-item"><div class="tl-main"><span class="tl-name">Flower</span><span class="tl-badge">Carriage Invite</span></div><div class="tl-meta">2026-12-14 20:13:46 &middot; Msg #102</div></li><li class="timeline-item"><div class="tl-main"><span class="tl-name">Mason</span><span class="tl-badge">Carriage Invite</span></div><div class="tl-meta">2026-12-14 20:13:46 &middot; Msg #106</div></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Daily Summary</h2>
+            <p class="panel-desc">Activity totals grouped by recorded chat date.</p>
+          </div>
+        </div>
+        <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-daily">
+          <table>
+            <caption id="cap-daily" class="sr-only">Daily guild activity summary</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col" class="num">Invites</th>
+                <th scope="col" class="num">Active</th>
+                <th scope="col" class="num">Chats</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2026-12-14</th><td class="num" data-value="4"><strong>4</strong></td><td class="num" data-value="45">45</td><td class="num" data-value="199">199</td><td class="num" data-value="204">204</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="type-chips" aria-label="Message breakdown by category">
+          <div class="type-chip"><span class="type-label">Chat</span><span class="type-count">192</span></div><div class="type-chip"><span class="type-label">System Notice</span><span class="type-count">5</span></div><div class="type-chip"><span class="type-label">Carriage Invite</span><span class="type-count">4</span></div><div class="type-chip"><span class="type-label">Trade Carriage Share</span><span class="type-count">2</span></div><div class="type-chip"><span class="type-label">Carriage Guard Invite</span><span class="type-count">1</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: MEMBER RANKINGS -->
+    <div role="tabpanel" id="panel-members" aria-labelledby="tab-members" class="panel-stack" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Member Activity Leaderboard</h2>
+            <p class="panel-desc">Compare Carriage Invites and chat participation across all active members.</p>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="search-field">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="member-search" class="input" type="search" placeholder="Filter by member name or role..." aria-label="Filter members" />
+          </div>
+        </div>
+        <div class="table-region" tabindex="0" role="region" aria-labelledby="cap-members">
+          <table id="members-table">
+            <caption id="cap-members" class="sr-only">Member activity leaderboard</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-rank" data-type="number">
+                  <button type="button" class="sort-btn">Rank <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                </th>
+                <th scope="col" data-type="text">
+                  <button type="button" class="sort-btn">Member <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" class="sort-btn">Invites <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                </th>
+                <th scope="col" class="num" data-type="number">
+                  <button type="button" class="sort-btn">Chats <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                </th>
+                <th scope="col" class="num" data-type="number" aria-sort="descending">
+                  <button type="button" class="sort-btn">Total <svg class="sort-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                </th>
+                <th scope="col" class="bar-col">Volume</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num col-rank" data-value="1">#1</td><th scope="row" class="member-cell"><span class="member-name">FenrRiro</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="44">44</td><td class="num" data-value="44"><strong>44</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:100.0%"></div></div></td></tr><tr><td class="num col-rank" data-value="2">#2</td><th scope="row" class="member-cell"><span class="member-name">VanMei</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="37">37</td><td class="num" data-value="37"><strong>37</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:84.1%"></div></div></td></tr><tr><td class="num col-rank" data-value="3">#3</td><th scope="row" class="member-cell"><span class="member-name">LordBirdie</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="18">18</td><td class="num" data-value="18"><strong>18</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:40.9%"></div></div></td></tr><tr><td class="num col-rank" data-value="4">#4</td><th scope="row" class="member-cell"><span class="member-name">Jorge</span><span class="role-tag">Butler (R4)</span></th><td class="num" data-value="2">2</td><td class="num" data-value="9">9</td><td class="num" data-value="12"><strong>12</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:27.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="5">#5</td><th scope="row" class="member-cell"><span class="member-name">Kazumi</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="10">10</td><td class="num" data-value="10"><strong>10</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:22.7%"></div></div></td></tr><tr><td class="num col-rank" data-value="6">#6</td><th scope="row" class="member-cell"><span class="member-name">Sky</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="9">9</td><td class="num" data-value="9"><strong>9</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:20.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="7">#7</td><th scope="row" class="member-cell"><span class="member-name">Mèo Béo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="5">5</td><td class="num" data-value="5"><strong>5</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:11.4%"></div></div></td></tr><tr><td class="num col-rank" data-value="8">#8</td><th scope="row" class="member-cell"><span class="member-name">Poor</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="5">5</td><td class="num" data-value="5"><strong>5</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:11.4%"></div></div></td></tr><tr><td class="num col-rank" data-value="9">#9</td><th scope="row" class="member-cell"><span class="member-name">Flower</span><span class="role-tag">Member</span></th><td class="num" data-value="1">1</td><td class="num" data-value="2">2</td><td class="num" data-value="3"><strong>3</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:6.8%"></div></div></td></tr><tr><td class="num col-rank" data-value="10">#10</td><th scope="row" class="member-cell"><span class="member-name">Phú Elodie</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="3">3</td><td class="num" data-value="3"><strong>3</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:6.8%"></div></div></td></tr><tr><td class="num col-rank" data-value="11">#11</td><th scope="row" class="member-cell"><span class="member-name">dasnichts</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="3">3</td><td class="num" data-value="3"><strong>3</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:6.8%"></div></div></td></tr><tr><td class="num col-rank" data-value="12">#12</td><th scope="row" class="member-cell"><span class="member-name">23130</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="13">#13</td><th scope="row" class="member-cell"><span class="member-name">Aerith</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="14">#14</td><th scope="row" class="member-cell"><span class="member-name">DRAKEii</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="15">#15</td><th scope="row" class="member-cell"><span class="member-name">Flame 1000</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="16">#16</td><th scope="row" class="member-cell"><span class="member-name">Flame Hoo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="17">#17</td><th scope="row" class="member-cell"><span class="member-name">Flame {ooo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="18">#18</td><th scope="row" class="member-cell"><span class="member-name">Judgement</span><span class="role-tag">Hội Trưổng</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="19">#19</td><th scope="row" class="member-cell"><span class="member-name">Judgement</span><span class="role-tag">Guild Master (R5)</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="20">#20</td><th scope="row" class="member-cell"><span class="member-name">KimAnh</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="21">#21</td><th scope="row" class="member-cell"><span class="member-name">Pansen</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="22">#22</td><th scope="row" class="member-cell"><span class="member-name">Quack</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="23">#23</td><th scope="row" class="member-cell"><span class="member-name">Shiman</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="24">#24</td><th scope="row" class="member-cell"><span class="member-name">VLarg</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="25">#25</td><th scope="row" class="member-cell"><span class="member-name">gấu nắc</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="2">2</td><td class="num" data-value="2"><strong>2</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:4.5%"></div></div></td></tr><tr><td class="num col-rank" data-value="26">#26</td><th scope="row" class="member-cell"><span class="member-name">Aylas 1000</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="27">#27</td><th scope="row" class="member-cell"><span class="member-name">Aylas 90</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="28">#28</td><th scope="row" class="member-cell"><span class="member-name">Aylas Hoo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="29">#29</td><th scope="row" class="member-cell"><span class="member-name">Aylas hooo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="30">#30</td><th scope="row" class="member-cell"><span class="member-name">Dexter</span><span class="role-tag">Thỗng Soái</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="31">#31</td><th scope="row" class="member-cell"><span class="member-name">Flame 00</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="32">#32</td><th scope="row" class="member-cell"><span class="member-name">Flame Hooo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="33">#33</td><th scope="row" class="member-cell"><span class="member-name">Flame hooo</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="34">#34</td><th scope="row" class="member-cell"><span class="member-name">Jorg</span><span class="role-tag">Butler (R4)</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="35">#35</td><th scope="row" class="member-cell"><span class="member-name">KuZiin</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="36">#36</td><th scope="row" class="member-cell"><span class="member-name">LordBirdie</span><span class="role-tag">I9y</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="37">#37</td><th scope="row" class="member-cell"><span class="member-name">Lord_Ceker</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="38">#38</td><th scope="row" class="member-cell"><span class="member-name">Mason</span><span class="role-tag">Member</span></th><td class="num" data-value="1">1</td><td class="num" data-value="0">0</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="39">#39</td><th scope="row" class="member-cell"><span class="member-name">Sun Th</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="0">0</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="40">#40</td><th scope="row" class="member-cell"><span class="member-name">Tiểu Phong</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="0">0</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="41">#41</td><th scope="row" class="member-cell"><span class="member-name">Vaan Nam 100</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="42">#42</td><th scope="row" class="member-cell"><span class="member-name">Vaan Nam Jooc</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="43">#43</td><th scope="row" class="member-cell"><span class="member-name">Vân Nam 00</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="44">#44</td><th scope="row" class="member-cell"><span class="member-name">Vân Nam Looc</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="45">#45</td><th scope="row" class="member-cell"><span class="member-name">mat</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="46">#46</td><th scope="row" class="member-cell"><span class="member-name">pape</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr><tr><td class="num col-rank" data-value="47">#47</td><th scope="row" class="member-cell"><span class="member-name">qepma rinbAii</span><span class="role-tag">Member</span></th><td class="num" data-value="0">0</td><td class="num" data-value="1">1</td><td class="num" data-value="1"><strong>1</strong></td><td class="bar-col"><div class="meter" aria-hidden="true"><div class="meter-fill" style="width:2.3%"></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: SEARCHABLE CHAT ARCHIVE -->
+    <div role="tabpanel" id="panel-archive" aria-labelledby="tab-archive" class="panel-stack" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Guild Chat Archive</h2>
+            <p class="panel-desc">Search messages by member, date, or category.</p>
+          </div>
+        </div>
+        <div class="controls-row">
+          <div class="search-field">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="archive-search" class="input" type="search" placeholder="Search member, date, or message text..." aria-label="Search chat messages" />
+          </div>
+          <select id="archive-type" class="select" aria-label="Filter by message category">
+            <option value="">All Categories</option>
+            <option value="carriage_invite">Carriage Invite</option>
+            <option value="carriage_guard">Carriage Guard Invite</option>
+            <option value="carriage_share">Trade Carriage Share</option>
+            <option value="chat">Chat</option>
+            <option value="system_notice">System Notice</option>
+          </select>
+        </div>
+        <div id="archive-list" class="archive-list"></div>
+        <div class="pagination-bar">
+          <button id="prev-page" type="button" class="btn">Previous</button>
+          <span id="page-info"></span>
+          <button id="next-page" type="button" class="btn">Next</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Top Heroes &middot; LGD Guild Chat Analytics &middot; Generated offline via OCR
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {"invites_by_member": [{"rank": 1, "member": "Jorge", "guild": "LGD", "role": "Butler (R4)", "invites": 2, "pct": 100.0, "dates": "2026-12-14"}, {"rank": 2, "member": "Flower", "guild": "LGD", "role": "Member", "invites": 1, "pct": 50.0, "dates": "2026-12-14"}, {"rank": 3, "member": "Mason", "guild": "LGD", "role": "Member", "invites": 1, "pct": 50.0, "dates": "2026-12-14"}], "invite_logs": [{"id": 55, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "member": "Jorge", "role": "Butler (R4)", "frame": "frame_0045.png"}, {"id": 57, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "member": "Jorge", "role": "Butler (R4)", "frame": "frame_0044.png"}, {"id": 102, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "member": "Flower", "role": "Member", "frame": "frame_0029.png"}, {"id": 106, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "member": "Mason", "role": "Member", "frame": "frame_0028.png"}], "members": [{"rank": 1, "member": "FenrRiro", "guild": "LGD", "role": "Member", "invites": 0, "chats": 44, "total": 44, "pct": 100.0}, {"rank": 2, "member": "VanMei", "guild": "LGD", "role": "Member", "invites": 0, "chats": 37, "total": 37, "pct": 84.1}, {"rank": 3, "member": "LordBirdie", "guild": "LGD", "role": "Member", "invites": 0, "chats": 18, "total": 18, "pct": 40.9}, {"rank": 4, "member": "Jorge", "guild": "LGD", "role": "Butler (R4)", "invites": 2, "chats": 9, "total": 12, "pct": 27.3}, {"rank": 5, "member": "Kazumi", "guild": "LGD", "role": "Member", "invites": 0, "chats": 10, "total": 10, "pct": 22.7}, {"rank": 6, "member": "Sky", "guild": "LGD", "role": "Member", "invites": 0, "chats": 9, "total": 9, "pct": 20.5}, {"rank": 7, "member": "Mèo Béo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 5, "total": 5, "pct": 11.4}, {"rank": 8, "member": "Poor", "guild": "LGD", "role": "Member", "invites": 0, "chats": 5, "total": 5, "pct": 11.4}, {"rank": 9, "member": "Flower", "guild": "LGD", "role": "Member", "invites": 1, "chats": 2, "total": 3, "pct": 6.8}, {"rank": 10, "member": "Phú Elodie", "guild": "LGD", "role": "Member", "invites": 0, "chats": 3, "total": 3, "pct": 6.8}, {"rank": 11, "member": "dasnichts", "guild": "LGD", "role": "Member", "invites": 0, "chats": 3, "total": 3, "pct": 6.8}, {"rank": 12, "member": "23130", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 13, "member": "Aerith", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 14, "member": "DRAKEii", "guild": "QOs", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 15, "member": "Flame 1000", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 16, "member": "Flame Hoo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 17, "member": "Flame {ooo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 18, "member": "Judgement", "guild": "LGD", "role": "Hội Trưổng", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 19, "member": "Judgement", "guild": "LGD", "role": "Guild Master (R5)", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 20, "member": "KimAnh", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 21, "member": "Pansen", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 22, "member": "Quack", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 23, "member": "Shiman", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 24, "member": "VLarg", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 25, "member": "gấu nắc", "guild": "LGD", "role": "Member", "invites": 0, "chats": 2, "total": 2, "pct": 4.5}, {"rank": 26, "member": "Aylas 1000", "guild": "LGDJ", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 27, "member": "Aylas 90", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 28, "member": "Aylas Hoo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 29, "member": "Aylas hooo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 30, "member": "Dexter", "guild": "LGD", "role": "Thỗng Soái", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 31, "member": "Flame 00", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 32, "member": "Flame Hooo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 33, "member": "Flame hooo", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 34, "member": "Jorg", "guild": "LGD", "role": "Butler (R4)", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 35, "member": "KuZiin", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 36, "member": "LordBirdie", "guild": "LGD", "role": "I9y", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 37, "member": "Lord_Ceker", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 38, "member": "Mason", "guild": "LGD", "role": "Member", "invites": 1, "chats": 0, "total": 1, "pct": 2.3}, {"rank": 39, "member": "Sun Th", "guild": "HOT", "role": "Member", "invites": 0, "chats": 0, "total": 1, "pct": 2.3}, {"rank": 40, "member": "Tiểu Phong", "guild": "ACE", "role": "Member", "invites": 0, "chats": 0, "total": 1, "pct": 2.3}, {"rank": 41, "member": "Vaan Nam 100", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 42, "member": "Vaan Nam Jooc", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 43, "member": "Vân Nam 00", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 44, "member": "Vân Nam Looc", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 45, "member": "mat", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 46, "member": "pape", "guild": "LGD", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}, {"rank": 47, "member": "qepma rinbAii", "guild": "", "role": "Member", "invites": 0, "chats": 1, "total": 1, "pct": 2.3}], "daily": [{"date": "2026-12-14", "total": 204, "player_msgs": 199, "active_members": 45, "invites": 4, "pct": 100.0}], "types": [{"key": "chat", "label": "Chat", "count": 192}, {"key": "system_notice", "label": "System Notice", "count": 5}, {"key": "carriage_invite", "label": "Carriage Invite", "count": 4}, {"key": "carriage_share", "label": "Trade Carriage Share", "count": 2}, {"key": "carriage_guard", "label": "Carriage Guard Invite", "count": 1}], "archive": [{"id": 1, "date": "2026-12-14", "time": "", "sender": "Vân Nam 00", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Lol what's your specialty?"}, {"id": 2, "date": "2026-12-14", "time": "", "sender": "Mèo Béo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "mean it is_in some way LordBirdie: If u consider a bike mechanic is bike doctor."}, {"id": 3, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Instead of a needle, he attaches a pump to the wheel. LordBirdie: If u consider a bike mechanic is bike doctor."}, {"id": 4, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "What about the exclusive gear chest 1"}, {"id": 5, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "The difference is that one explodes while the other hurts"}, {"id": 6, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Oh sorry. Wrong chat"}, {"id": 7, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "He was caught"}, {"id": 8, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "Chia sẻ tọa độ"}, {"id": 9, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "qepma rinbAii", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "X:146,Y:624"}, {"id": 10, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Judgement", "role": "Hội Trưổng", "type_key": "chat", "type_label": "Chat", "content": "nice joke bro LordBirdie: If u consider a bike mechanic is a bike doctor."}, {"id": 11, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Poor", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "The cat didn't answer P at all. Mèo Béo: mean it is_in some way"}, {"id": 12, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Mèo Ơi nắc BỈtdie thử di"}, {"id": 13, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Birdie"}, {"id": 14, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Excuse me? 8"}, {"id": 15, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Vân Nam Looc", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Dỗi Poor: The cat didn't answer P at all."}, {"id": 16, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Phú Elodie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Mèo qua dây chảnh quá"}, {"id": 17, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Mèo Béo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hẻ???"}, {"id": 18, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Bcz u burned my castle before LordBirdie: Excuse me?"}, {"id": 19, "date": "2026-12-14", "time": "2026-12-14 19:44:09", "sender": "Poor", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "The cat completely forgot about P-"}, {"id": 20, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Liar. When was that"}, {"id": 21, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "Poor", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hmm Mèo Béo: Hẻ???"}, {"id": 22, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "We had nv fight."}, {"id": 23, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "If you've caused this fire, my friend, quietly leave the game LordBirdie: Liar. When was that"}, {"id": 24, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Check ur war history_ LordBirdie: Liar. When was that"}, {"id": 25, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "KvK we save u all with all the love we can give 1"}, {"id": 26, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "No"}, {"id": 27, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "There is no one to save us LordBirdie: KvK we save u all with all the love we can give"}, {"id": 28, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "We dont ponder upon the past. We move on together in a chapter VanMei Chockur War hictoru"}, {"id": 29, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tthù dai lắm LordBirdie: We dont ponder upon the past. We move on together in a chapter"}, {"id": 30, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "I9y", "type_key": "chat", "type_label": "Chat", "content": "We dont ponder upon the past. We move on together in a new chapter"}, {"id": 31, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "Poor", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Mèo Where is it?"}, {"id": 32, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Ahhh. How can make u forgive me. VanMei: Tthù dai Iắm"}, {"id": 33, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "Poor", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "@Mèo Béo"}, {"id": 34, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hay bạn muốn nắc vs Thade? LordBirdie: We dont ponder upon the past. We move on together in a new chapter"}, {"id": 35, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Dnt worry vì tôi sắp không còn ở dây nữa rồi LordBirdie: Ahhh. How can make u forgive me."}, {"id": 36, "date": "2026-12-14", "time": "2026-12-14 19:46:20", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Well, if that would make u happy. 1"}, {"id": 37, "date": "2026-12-14", "time": "2026-12-14 19:49:25", "sender": "Phú Elodie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Nắc là có chửa đó"}, {"id": 38, "date": "2026-12-14", "time": "2026-12-14 19:49:25", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tvẫn sẽ ghi thù vỚi bạn LordBirdie: Well, if that would make u happy."}, {"id": 39, "date": "2026-12-14", "time": "2026-12-14 19:49:25", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "will love u all no matter whatever u say_ 2"}, {"id": 40, "date": "2026-12-14", "time": "2026-12-14 19:49:25", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Đó là cách chúng ta tồn tại trong trí nhở nhau"}, {"id": 41, "date": "2026-12-14", "time": "2026-12-14 19:49:25", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tôi chưa thay ảnh photoshop mà"}, {"id": 42, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Trong 5 người đó, chỉ còn minh bạn là tôi chưa dánh được thôi"}, {"id": 43, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Wat a pitty"}, {"id": 44, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Mèo Béo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Huh?? Someone asking for me???"}, {"id": 45, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Shiman", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Me Mèo Béo: Huh?? Someone asking for me???"}, {"id": 46, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "hate u liar Mèo Béo: Huh?? Someone asking for me??? Igd Lv.94 [LGD] Flame 00 Hey cat joined us"}, {"id": 47, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Mèo Béo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Heh???"}, {"id": 48, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Bro Mèo Béo: Huh?? Someone asking for me???"}, {"id": 49, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Shiman", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Zalo Mèo Béo: Heh???"}, {"id": 50, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Mèo Béo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Wassup with all the ladies here what did do wrong??"}, {"id": 51, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "VanMei: Tôi chưa thay ảnh photoshop mà =w1)"}, {"id": 52, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "Flame Hooo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Zdays passed everyone joined ~Happy to see you all"}, {"id": 53, "date": "2026-12-14", "time": "2026-12-14 19:51:52", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Looks like you're the one person who keeps winning my heart instead VanMoi Trong"}, {"id": 54, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Cheeyyyyyy smoooooooooooooth_"}, {"id": 55, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Jorge", "role": "Butler (R4)", "type_key": "carriage_invite", "type_label": "Carriage Invite", "content": "Mời Thương Đội Tbfcb Thương Đội đã khởi hành"}, {"id": 56, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Lời mật ngọt không thể xoá được ngọn lửa đã cháy trên pháo đài của tôi LordBirdie: Looks like you're the one person who keeps winning my heart instead"}, {"id": 57, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Jorge", "role": "Butler (R4)", "type_key": "carriage_invite", "type_label": "Carriage Invite", "content": "Mời Thương Đội Tbfcb Thương Đội đã khởi hành"}, {"id": 58, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Jorge", "role": "Butler (R4)", "type_key": "carriage_guard", "type_label": "Carriage Guard Invite", "content": "Lời mời ngườiThương Đội Thương Đội đã khởi hành"}, {"id": 59, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "thanks"}, {"id": 60, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "KuZiin", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Thank jor"}, {"id": 61, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Pansen", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Danke"}, {"id": 62, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "You must burn it immediately VanMei: Lời mật ngọt không thể xoá được ngọn lửa đã cháy trên pháo đài của tôi"}, {"id": 63, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "Vaan Nam 100", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tks Jorge"}, {"id": 64, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Birdie đã mạnh hơn tôi rất nhiều rồi FenrRiro: You must burn it immediately"}, {"id": 65, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Who says came to extinguish the fire? Perhaps 1 came to add a little warmth to your fortress. VanMei: Lời mật ngọt không thể xoá được ngọn lửa đã cháy trên pháo đài của tôi"}, {"id": 66, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Camxahamita nhưng t không thích diều dó LordBirdie: Who says | came to extinguish the fire? Perhaps | came to add a little warmth to your fortress."}, {"id": 67, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Harry Potter magic"}, {"id": 68, "date": "2026-12-14", "time": "2026-12-14 19:53:30", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Thứ nên được sưởi ấm là đôi chân cỦa tôi"}, {"id": 69, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Flame 00", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Why Texan joined and left"}, {"id": 70, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Vi nó rất Iạnh"}, {"id": 71, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Idk"}, {"id": 72, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Jorg", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "Chia sé tọa độ"}, {"id": 73, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Sun Th", "role": "Member", "type_key": "carriage_share", "type_label": "Trade Carriage Share", "content": "Thương Đội Giao Dịch #10962 X:17ZY:454"}, {"id": 74, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Texan chỉ sang chơi chút thôi Flame Why Texan joined and left 1GP Lv.94 [LGD] Flame Hooo Hoo"}, {"id": 75, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Vaan Nam Jooc", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Giống Vân mây hả VanMei: Texan chỈ sang chơi chút thôi"}, {"id": 76, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tthì dang chiếm chỗ của XNL Vaan Nam: Giống Vân mây hả"}, {"id": 77, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Why u stick in a random question during a poetic moment. Flame Why Texan joined and left"}, {"id": 78, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "That's your job LordBirdie: Why u stick in a random question during poetic moment."}, {"id": 79, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "S0 many new faces! I'm getting lost"}, {"id": 80, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tchỉ ở đây dìu mọi người vài chuyến xe đỏ đến khi t hết kim cƯơng"}, {"id": 81, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Quack", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Damn she ignored u bro LordBirdie: Why u stick in a random question during poetic moment."}, {"id": 82, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Là t xoá acc á"}, {"id": 83, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Come towards the light Kazumi: So many new faces! I'm getting lost"}, {"id": 84, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "I've got a lot of work to do. Every single one of you needs to believe I'm hilarious. The old-timers aren't falling for it anymore."}, {"id": 85, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tbắt đầu quý Birdie hơn rồi nhưng vẫn không bao giờ quên thù cũ 1"}, {"id": 86, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Maaayyybbeeeeee. Kazumi: Ive got a lot of work to do. Every single one of you needs to believe Im hilarious. The old-timers aren't falling for it anymore"}, {"id": 87, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "I'm leaving the game."}, {"id": 88, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Trí nhớ t rất kém nhưng vẫn nhớ Fenrir đã dập lửa cho t khi chúng ta tranh vƯơng thành vỚi 64 1"}, {"id": 89, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Flame 1000", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "didn't read anything LordBirdie: Why u stick in a random question during poetic moment."}, {"id": 90, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "don't expect you to forget the old grudge overnight. Just give me the chance to create enough beautiful new memories to make the old ones feel a little less painful. maybe u like staying here. VanMei: Tbắt đầu quý Birdie hơn rồi nhưng vẫn không bao giờ quên thù cũ"}, {"id": 91, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "think you're going to use this to manipulate me for the rest of my life FenrRiro: I'm leaving the game_"}, {"id": 92, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Pansen", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Chia sẻ tọa độ"}, {"id": 93, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Tiểu Phong", "role": "Member", "type_key": "carriage_share", "type_label": "Trade Carriage Share", "content": "Thương Đội Giao Dịch XlZ1Y:266"}, {"id": 94, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "pape", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Chia sẻ tọa độ Báu Vật Vùi Trong Cát Cấp 2 X:366,Y:704"}, {"id": 95, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "KimAnh", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "1 người đỐt nhà. 1 người dập lửa. bạn với fen quả là tri kỉ LordBirdie: don't expect you to forget the old grudge overnight. Just give me the chance to create enough beautiful new memories to make the old ones feel a little less painful. maybe u like staying here 1"}, {"id": 96, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Well nếu t ở lại đây, một vài thành viên XNL sẽ không thể qua đây được. Jud đã bảo đảm họ sẽ được chào dón LordBirdie: don't expect you to forget the old grudge overnight. Just give me the chance to create enough beautiful new memories to make the old ones feel a little less painful. maybe u like staying here."}, {"id": 97, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "2 ngừoi nên về chung 1 nhà KimAnh: người đỐt nhà. 1 người dập lửa. bạn với fen quả là tri kỉ 2"}, {"id": 98, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "KimAnh", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Báu Vật Vùi Trong Cát đã được khai quật hoàn toàn, nhanh chân đến nhận quà thôi! Số người nhận: 8/20"}, {"id": 99, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "Judgement", "role": "Hội Trưổng", "type_key": "chat", "type_label": "Chat", "content": "Yes, today probably at the end of the day we will part ways with VanMei, she is accompanying us today with her sweet chat. Maybe one day our paths will cross again. VanMei: Well nếu t ởlại đây, một vài thành viên XNL sẽ không thể qua đây được. Jud"}, {"id": 100, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "sướt mướt quá, tôi vẫn chưa hết kim cƯơng để roll xe đỎ dâu. Judgement: Yes, today probably at the end of the day we will part ways with VanMei, she is accompanying us today with her sweet chat. Maybe one day our paths will cross again."}, {"id": 101, "date": "2026-12-14", "time": "2026-12-14 19:58:01", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Pansen đã nộp 13 Tinh Thể Địa Mạch, nhận được 13 Khoáng Thạch Họi"}, {"id": 102, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Flower", "role": "Member", "type_key": "carriage_invite", "type_label": "Carriage Invite", "content": "Mời Thương Đội Tbfcb Thương Đội đã khởi hành"}, {"id": 103, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Flower", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Ai em Pua"}, {"id": 104, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Phú Elodie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "minato cũ á hả Flower: Ai em Pua"}, {"id": 105, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Flower", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Yes"}, {"id": 106, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Mason", "role": "Member", "type_key": "carriage_invite", "type_label": "Carriage Invite", "content": "Mời Thương Đội Thfch Thương Đội đã khởi hành"}, {"id": 107, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "@mat"}, {"id": 108, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "Congratulationsl"}, {"id": 109, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "pnncal Fo"}, {"id": 110, "date": "2026-12-14", "time": "2026-12-14 20:13:46", "sender": "Judgement", "role": "Guild Master (R5)", "type_key": "chat", "type_label": "Chat", "content": "Jorge: Congratulationsl"}, {"id": 111, "date": "2026-12-14", "time": "2026-12-14 20:18:54", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "don't remember, how do you remember? VanMei: Trí nhởtrất kém nhưng vẫn nhở Fenrir đã dập lửa cho t khi chúng ta tranh vương thành với 64 2"}, {"id": 112, "date": "2026-12-14", "time": "2026-12-14 20:18:54", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Never lol"}, {"id": 113, "date": "2026-12-14", "time": "2026-12-14 20:18:54", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Kazumi: Tôi nghĩ_ cậu sẽ dùng điều này để thao túng tôi suỐt quãng đời còn lại."}, {"id": 114, "date": "2026-12-14", "time": "2026-12-14 20:18:54", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "Crapui, WKOAa Wo TM He BayuB aK Mehe CbOrOAHÍ 3aTaryBanM 4i ninapacu 3 npaB noKynuiB_ Tobi cnoAobanocb 6u"}, {"id": 115, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "9 XOyy 3HaTM AK Byne nepeknapeuo <niAapacuss"}, {"id": 116, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "This is not a situation would like Jorge: CrapuĂ, WKOAa W0 TM He BayMB aK Mehe CboroAHi 3ataryBanu 4i nipapacu 3 npaB nokynuib_ (200 Tobi cnopobanocb 6u"}, {"id": 117, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "know it's offensive Kazumi: XOyy 3HaTM AK Byne nepeknapeHo <nipapacus> 1"}, {"id": 118, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "understood from the spelling"}, {"id": 119, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Sharp lad he's already learned to swear in every language"}, {"id": 120, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "VLarg", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "le quel choisir"}, {"id": 121, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Who know. Tự dưng Iại nhớ vậy thôi"}, {"id": 122, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Who know. Tự dưng lại nhớ vậy thôi FenrRiro: don't remember, how do you remember?"}, {"id": 123, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "work at a hotel and have Ukrainian friends Kazumi: Sharp lad he's already learned to swear in every language"}, {"id": 124, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Giống việc t ghi thù Birdie vậy"}, {"id": 125, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "I'm having difficulty with German Kazumi: Sharp lad he's already learned to swear in every language"}, {"id": 126, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Ilbich toam do Vonlav for?"}, {"id": 127, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Which team do you play for? VLarG: le quel choisir ?"}, {"id": 128, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "People on other servers can't burn anything on our server; only we can burn it VanMei: Who know. Tự dưng lại nhớ vậy thôi"}, {"id": 129, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "I'm surprised he hasn't asked any questions yet VanMei: Giống việc t ghi thù Birdie vậy"}, {"id": 130, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "VLarg", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "HORD FenrRiro: Which team do you play for?"}, {"id": 131, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "They usually choose the wolf"}, {"id": 132, "date": "2026-12-14", "time": "2026-12-14 20:20:27", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Jud, Birdie, and Toby know better."}, {"id": 133, "date": "2026-12-14", "time": "2026-12-14 20:26:55", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Toby do wolf. do the red cat. find cats cuter VLarG: HORD 1"}, {"id": 134, "date": "2026-12-14", "time": "2026-12-14 20:26:55", "sender": "Quack", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "No flicker is better"}, {"id": 135, "date": "2026-12-14", "time": "2026-12-14 20:26:55", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Do you prefer cats more because you don't want to hunt?"}, {"id": 136, "date": "2026-12-14", "time": "2026-12-14 20:26:55", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "If the game offers a cat, take it and don't ask questions Quack"}, {"id": 137, "date": "2026-12-14", "time": "2026-12-14 20:26:55", "sender": "SYSTEM", "role": "System", "type_key": "system_notice", "type_label": "System Notice", "content": "Tôi đã mở Khu Săn Bắn, hãy tham gia nhanh!"}, {"id": 138, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "dasnichts", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hi"}, {"id": 139, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "hi"}, {"id": 140, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "Lord_Ceker", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hai"}, {"id": 141, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "Judgement", "role": "Guild Master (R5)", "type_key": "chat", "type_label": "Chat", "content": "If there's something better than one cat, it's two cats Kazumi: If the game offers a cat, take it and don't ask questions"}, {"id": 142, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "yeap"}, {"id": 143, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "Kazumi", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "knew that Grandpa was the wisest one here 1"}, {"id": 144, "date": "2026-12-14", "time": "2026-12-14 20:30:29", "sender": "dasnichts", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "N# ist a Cat Gang"}, {"id": 145, "date": "2026-12-14", "time": "2026-12-14 20:33:53", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Yes dasnichts: NW ist a Cat Gang"}, {"id": 146, "date": "2026-12-14", "time": "2026-12-14 20:33:53", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Cat gang"}, {"id": 147, "date": "2026-12-14", "time": "2026-12-14 20:33:53", "sender": "SYSTEM", "role": "System", "type_key": "system_notice", "type_label": "System Notice", "content": "Khu Săn Bắn của Quack đã kết thúc! Số người nhận: 10/10"}, {"id": 148, "date": "2026-12-14", "time": "2026-12-14 20:33:53", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "You are having difficulty restraining someone Judgement: If there's something better than one cat, it's two cats"}, {"id": 149, "date": "2026-12-14", "time": "2026-12-14 20:40:01", "sender": "23130", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Normal or seasonal red car"}, {"id": 150, "date": "2026-12-14", "time": "2026-12-14 20:40:01", "sender": "23130", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "First three replies decide"}, {"id": 151, "date": "2026-12-14", "time": "2026-12-14 20:45:46", "sender": "SYSTEM", "role": "System", "type_key": "system_notice", "type_label": "System Notice", "content": "Mộtđòn hoành tránge / AIR đã đánh bại boss Viễn Chinh Hội: Cây Lớn Hắc ÁmI Nhận quà của bạn ngay thôi! Thật bất bại! AIR gây 55% sát thương lên boss Viễn Chinh Hội: Cây Lớn Hắc Ám!"}, {"id": 152, "date": "2026-12-14", "time": "2026-12-14 20:47:24", "sender": "Flame Hoo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "They should have added more tickets in guild race"}, {"id": 153, "date": "2026-12-14", "time": "2026-12-14 20:47:24", "sender": "Flame {ooo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "am bored 9"}, {"id": 154, "date": "2026-12-14", "time": "2026-12-14 20:47:24", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Chia sé tọa dộ"}, {"id": 155, "date": "2026-12-14", "time": "2026-12-14 20:47:24", "sender": "DRAKEii", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Rương Trù Phú Y,19 V,330"}, {"id": 156, "date": "2026-12-14", "time": "2026-12-14 20:47:24", "sender": "DRAKEii", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Rương Trù Phú Xl2 Y:338"}, {"id": 157, "date": "2026-12-14", "time": "2026-12-14 20:50:26", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "How many tickets can we buy daily? Flame They should have added more tickets in guild race"}, {"id": 158, "date": "2026-12-14", "time": "2026-12-14 20:50:26", "sender": "Flame hooo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "This time gacha pass is worst they didn't even give one single spin for free"}, {"id": 159, "date": "2026-12-14", "time": "2026-12-14 20:50:26", "sender": "Flame 1000", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "15 may be LordBirdie:How many tickets can we buy daily?"}, {"id": 160, "date": "2026-12-14", "time": "2026-12-14 20:58:14", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Thanks for the help"}, {"id": 161, "date": "2026-12-14", "time": "2026-12-14 20:58:14", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hope u guys live longer"}, {"id": 162, "date": "2026-12-14", "time": "2026-12-14 20:58:14", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Nurse threatened by rabbit 1 LordBirdie đã nộp 16 Tinh Thể Địa Mạch, nhận được 16 Khoáng Thạch Hội Pansen Tôi dã thành côna hồi sinh môt"}, {"id": 163, "date": "2026-12-14", "time": "2026-12-14 20:58:14", "sender": "Flame Hoo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Chia sẻ tọa độ Báu vật Vùi Trong Cát Cấp 2 X384,Y:894"}, {"id": 164, "date": "2026-12-14", "time": "2026-12-14 20:58:14", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Support for the sandbag"}, {"id": 165, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Who stole my fellow villager?"}, {"id": 166, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Not me"}, {"id": 167, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "was going to but someone was faster 2"}, {"id": 168, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Flame {ooo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "So you tried 1"}, {"id": 169, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Well bad habit"}, {"id": 170, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "F'll congratulate him for having such quick fingers 2"}, {"id": 171, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "was going to ask for permission first"}, {"id": 172, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "LordBirdie", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "@Tất Cả anyone still have Ib not done?"}, {"id": 173, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Nurse Rabbit has no bad habits, no complaints Flame So you tried"}, {"id": 174, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "LordBirdie: @All anyone still have Ib not done?"}, {"id": 175, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Aerith", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Me lol LordBirdie: @All anyone still have Ib not done?"}, {"id": 176, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "A button is needed to keep the auto Ib on 24/7. Aerith: Me lol"}, {"id": 177, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Bad habit AIR: My bad, that was me didn't mean to, just tapped it by accident."}, {"id": 178, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "If it's Fenrir, it's okay, you can take it. AIR: My bad, that was me didn't mean to, just tapped it by accident."}, {"id": 179, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Sky", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "He's rich anyway"}, {"id": 180, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "It doesn't matter, but just as was about to touch it, it gave a warning saying the operation was invalid AIR: My bad, that was me didn't mean to, just tapped it by accident."}, {"id": 181, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "No"}, {"id": 182, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "No Sky: He's rich anyway"}, {"id": 183, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "C"}, {"id": 184, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "dasnichts", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Fenrir ist mehr als reich wie unser Boss mit der ****en Geld Karte"}, {"id": 185, "date": "2026-12-14", "time": "2026-12-14 21:07:48", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "You couldn't have taken a screenshot of this."}, {"id": 186, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "Aylas Hoo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Czest wszvstkim"}, {"id": 187, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "FenrRiro", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hi"}, {"id": 188, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "Aerith", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Hello Quack Tôi đã thành công hồi sinh một [Cây Héo Úa] rồi!"}, {"id": 189, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Tôi muỐn dánh nỐt mấy con hoang vu LordBirdie: @All anyone still have Ib not done?"}, {"id": 190, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "gấu nắc", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "lên luôn VanMei: Tôi muốn dánh nỐt mấy con hoang vu"}, {"id": 191, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Ok nắc Aylas"}, {"id": 192, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "SYSTEM", "role": "System", "type_key": "system_notice", "type_label": "System Notice", "content": "Tôi đã mở Khu Săn Bắn, hãy tham gia nhanh!"}, {"id": 193, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "@overlord"}, {"id": 194, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "Dexter", "role": "Thỗng Soái", "type_key": "chat", "type_label": "Chat", "content": "@overlord We invite you to the meeting point ERDARTR Lv.96 [LGD] AIR Chia sẻ tọa độ"}, {"id": 195, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "mat", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Trứng Thú Cưng Tốt X:155,Y:63Z"}, {"id": 196, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "Jorge", "role": "Butler (R4)", "type_key": "chat", "type_label": "Chat", "content": "Move the castle to the guild gathering"}, {"id": 197, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Xong dồi 98 GDivanMoi"}, {"id": 198, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Xong dồi"}, {"id": 199, "date": "2026-12-14", "time": "2026-12-14 21:17:53", "sender": "VanMei", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Cảm ơn nắc nhé"}, {"id": 200, "date": "2026-12-14", "time": "2026-12-14 21:27:26", "sender": "SYSTEM", "role": "System", "type_key": "system_notice", "type_label": "System Notice", "content": "Khu Săn Bắn của Aylas đã kết thúc! Số người nhận: 10/10"}, {"id": 201, "date": "2026-12-14", "time": "2026-12-14 21:27:26", "sender": "Aylas 1000", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Vui lòng giúp vận chuyển 00,02.51 4/10 Trợ Gifp"}, {"id": 202, "date": "2026-12-14", "time": "2026-12-14 21:27:26", "sender": "Aylas hooo", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Vui Hòng giúp vận chuyển 00.02.04 5/10"}, {"id": 203, "date": "2026-12-14", "time": "2026-12-14 21:27:26", "sender": "Aylas 90", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "Vui lòng giúp vận chuyển 00,02.07 5/10 TrỢ Gi/p ERDART Ri Lv.96 [LGD] AIR Vui lòng giúp vận chuyển 00,02.22 5/10 Trợ Gifp"}, {"id": 204, "date": "2026-12-14", "time": "2026-12-14 21:27:26", "sender": "gấu nắc", "role": "Member", "type_key": "chat", "type_label": "Chat", "content": "chuyện VanMei: Cảm ơn nắc nhé overlord May mắn bùng nổ, khi nhận thưởng Báu vật Vùi Trong Cát sẽ nhận thưởng x2!"}]};
+
+    // Accessible Tabs
+    const tabBtns = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(selectedBtn) {
+      tabBtns.forEach((btn, idx) => {
+        const isSel = btn === selectedBtn;
+        btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        panels[idx].hidden = !isSel;
+      });
+      selectedBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabBtns[(idx + 1) % tabBtns.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Sortable Tables (DOM reorder preserving existing <tr> nodes)
+    const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+    const sortStatus = document.getElementById('sort-status');
+
+    function enableTableSort(tableId) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const tbody = table.tBodies[0];
+      const headers = Array.from(table.tHead.rows[0].cells);
+
+      headers.forEach((th) => {
+        const btn = th.querySelector('button.sort-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const dir = th.getAttribute('aria-sort') === 'descending' ? 'ascending' : 'descending';
+          headers.forEach((h) => h.removeAttribute('aria-sort'));
+          th.setAttribute('aria-sort', dir);
+
+          const type = th.dataset.type || 'text';
+          const colIdx = th.cellIndex;
+          const factor = dir === 'ascending' ? 1 : -1;
+          const rows = Array.from(tbody.rows);
+
+          rows.sort((a, b) => {
+            const cellA = a.cells[colIdx];
+            const cellB = b.cells[colIdx];
+            const valA = cellA.dataset.value ?? cellA.textContent.trim();
+            const valB = cellB.dataset.value ?? cellB.textContent.trim();
+            if (type === 'number') {
+              return factor * (Number(valA) - Number(valB));
+            }
+            return factor * collator.compare(valA, valB);
+          });
+
+          for (const row of rows) {
+            if (typeof tbody.moveBefore === 'function') {
+              tbody.moveBefore(row, null);
+            } else {
+              tbody.appendChild(row);
+            }
+          }
+          sortStatus.textContent = `Sorted by ${btn.textContent.trim()}, ${dir}`;
+        });
+      });
+    }
+
+    enableTableSort('invites-table');
+    enableTableSort('members-table');
+
+    // Member Table Search Filter
+    const memberSearch = document.getElementById('member-search');
+    if (memberSearch) {
+      memberSearch.addEventListener('input', () => {
+        const q = memberSearch.value.trim().toLowerCase();
+        const rows = document.querySelectorAll('#members-table tbody tr');
+        rows.forEach((tr) => {
+          tr.style.display = tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    }
+
+    // Paginated Chat Archive Feed
+    const archiveList = document.getElementById('archive-list');
+    const archiveSearch = document.getElementById('archive-search');
+    const archiveType = document.getElementById('archive-type');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    const PAGE_SIZE = 30;
+    let currentPage = 1;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderArchive() {
+      const q = (archiveSearch.value || '').trim().toLowerCase();
+      const t = archiveType.value;
+      const filtered = DATA.archive.filter((m) => {
+        if (t && m.type_key !== t) return false;
+        if (!q) return true;
+        return (
+          m.sender.toLowerCase().includes(q) ||
+          m.content.toLowerCase().includes(q) ||
+          m.date.toLowerCase().includes(q)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      if (!slice.length) {
+        archiveList.innerHTML = '<p class="empty-cell">No matching messages found.</p>';
+      } else {
+        archiveList.innerHTML = slice.map((m) => {
+          const ts = escapeHtml(m.time || m.date);
+          const pillClass = m.type_key === 'carriage_invite' ? 'msg-type-pill is-invite' : 'msg-type-pill';
+          return (
+            `<article class="msg-card">` +
+              `<div class="msg-top">` +
+                `<div><span class="msg-author">${escapeHtml(m.sender)}</span><span class="msg-role">${escapeHtml(m.role)}</span></div>` +
+                `<div class="msg-meta"><span class="${pillClass}">${escapeHtml(m.type_label)}</span><span>#${m.id} &middot; ${ts}</span></div>` +
+              `</div>` +
+              `<p class="msg-body">${escapeHtml(m.content)}</p>` +
+            `</article>`
+          );
+        }).join('');
+      }
+
+      pageInfo.textContent = `Page ${currentPage} of ${totalPages} (${filtered.length} messages)`;
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    archiveSearch.addEventListener('input', () => { currentPage = 1; renderArchive(); });
+    archiveType.addEventListener('change', () => { currentPage = 1; renderArchive(); });
+    prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderArchive(); } });
+    nextBtn.addEventListener('click', () => { currentPage++; renderArchive(); });
+    renderArchive();
+  </script>
+</body>
+</html>
